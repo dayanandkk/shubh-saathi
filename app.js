@@ -26,9 +26,9 @@
   function $(id) { return document.getElementById(id); }
   function avatar(p) { return p.logo ? '<div class="avatar" style="background-image:url(\'' + esc(p.logo) + '\')" role="img" aria-label="' + esc(p.name) + ' logo"></div>' : '<div class="avatar" aria-hidden="true">' + esc(initials(p.name)) + '</div>'; }
   function cover(p) { return p.cover ? 'background-image:url(\'' + esc(p.cover) + '\')' : 'background-color:' + (TINTS[p.category] || '#E8DDD3'); }
-  var VERIFIED = '<span class="verified"><img src="assets/mark.svg" alt="">Verified</span>';
+  var VERIFIED = '<span class="verified"><img src="mark.svg" alt="">Verified</span>';
 
-  if (PREVIEW) $('previewFlag').innerHTML = '<div class="preview-flag">Preview with sample partners. Add the API link in assets/config.js to show real partners.</div>';
+  if (PREVIEW) $('previewFlag').innerHTML = '<div class="preview-flag">Preview with sample partners. Add the API link in config.js to show real partners.</div>';
 
   function loadPartners() {
     if (PREVIEW) return Promise.resolve(SAMPLE);
@@ -87,7 +87,7 @@
       '<p class="crumbs"><a href="./">Shubh Saathi</a> / <a href="./">' + esc(p.category) + '</a> / <span style="color:var(--ink)">' + esc(p.name) + '</span></p>' +
       '<div class="p-cover" style="' + cover(p) + '"></div>' +
       '<div class="p-head">' + avatar(p) + '<div class="info">' +
-        '<span class="verified"><img src="assets/mark.svg" alt="">Verified Shubh Saathi</span>' +
+        '<span class="verified"><img src="mark.svg" alt="">Verified Shubh Saathi</span>' +
         '<h1>' + esc(p.name) + '</h1>' +
         '<p class="muted" style="margin:0">' + esc(p.category) + ' · ' + esc(p.areas || p.city) + (p.languages ? ' · Speaks ' + esc(p.languages) : '') + '</p></div>' +
         '<button type="button" class="btn btn-outline" id="shareBtn">Share page</button></div>' +
@@ -100,7 +100,7 @@
         (p.code ? '<section class="puja"><div style="flex:1 1 300px"><h2>Planning a puja too?</h2><p>Use code <strong>' + esc(p.code) + '</strong> for a blessing on any dakshina package.</p></div>' +
           '<a class="btn" style="background:#fff;color:var(--maroon);border-color:#fff" href="' + esc(CFG.BOOKING_URL) + '" target="_blank" rel="noopener">Book a puja</a></section>' : '') +
       '</div><aside class="p-side" id="callback"><div class="box" id="enquiryBox"></div>' +
-        '<div class="since"><img src="assets/verified-badge.png" alt="Verified Shubh Saathi by BookMyPooja badge"><p class="note">Verified Shubh Saathi' + (p.verifiedOn ? ' since ' + esc(p.verifiedOn) : '') + '. Partners are checked by BookMyPooja before going live.</p></div>' +
+        '<div class="since"><img src="verified-badge.png" alt="Verified Shubh Saathi by BookMyPooja badge"><p class="note">Verified Shubh Saathi' + (p.verifiedOn ? ' since ' + esc(p.verifiedOn) : '') + '. Partners are checked by BookMyPooja before going live.</p></div>' +
       '</aside></div>' +
       '<div class="sticky-cta"><a class="btn btn-primary" href="#callback">Get a call back</a></div>';
 
